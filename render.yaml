@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: formulario-credigob
+    runtime: static
+    buildCommand: node verificar.mjs
+    staticPublishPath: ./public
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
